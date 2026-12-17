@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADFGVX Cipher Lab - Momna Sharif</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#1e293b}
+header{background:linear-gradient(135deg,#2563eb,#1e40af);color:white;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:32px}
+header p{opacity:.9;margin:6px 0}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;font-size:13px;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:white;padding:12px;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:10}
+nav button{border:1px solid #dbeafe;background:#eff6ff;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:600}
+nav button.active,nav button:hover{background:#2563eb;color:white}
+.container{max-width:1000px;margin:20px auto;padding:0 16px}
+.card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+h2{color:#1e40af;margin-top:0}
+h3{color:#2563eb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+label{font-weight:700;font-size:13px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0 12px;font-size:15px}
+.btn{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btn.green{background:#16a34a}.btn.orange{background:#ea580c}.btn.dark{background:#0f172a}
+.output{background:#0f172a;color:#7dd3fc;padding:16px;border-radius:12px;word-break:break-all;min-height:60px;white-space:pre-wrap}
+.pill{display:inline-block;background:#dbeafe;color:#1e40af;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #e2e8f0;padding:9px;text-align:center}th{background:#eff6ff}
+.quiz-opt{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;padding:11px;border-radius:10px;margin:7px 0;cursor:pointer}
+.quiz-opt:hover{background:#dbeafe}
+.hidden{display:none}
+.stat{display:flex;gap:12px;flex-wrap:wrap}.stat div{background:#eff6ff;padding:14px;border-radius:12px;flex:1;min-width:140px;text-align:center}.stat b{font-size:22px;color:#2563eb}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🔐 ADFGVX Cipher Lab</h1>
+<p>WWI German Field Cipher • Fractionation + Transposition</p>
+<p><b>Momna Sharif</b> | Roll No: <b>25021598-261</b> | DSA Project</p>
+<span class="badge">Interactive • Learn • Encrypt • Attack • Quiz</span>
+</header>
+<nav id="nav">
+<button class="active" onclick="show('home',this)">🏠 Home</button>
+<button onclick="show('how',this)">⚙️ How It Works</button>
+<button onclick="show('lab',this)">🔒 Encrypt / Decrypt</button>
+<button onclick="show('attack',this)">🎯 Attack Lab</button>
+<button onclick="show('limit',this)">⚠️ Limitations</button>
+<button onclick="show('attacks',this)">🛡️ Attacks</button>
+<button onclick="show('counter',this)">🛡️ Countermeasures</button>
+<button onclick="show('app',this)">🌍 Applications</button>
+<button onclick="show('quiz',this)">📝 Quiz</button>
+</nav>
+<div class="container">
+<div id="home" class="card">
+<h2>Welcome to ADFGVX Cipher Lab</h2>
+<p>ADFGVX was used by Germany in <b>World War I (1918)</b>. It combines <b>Substitution + Fractionation + Transposition</b>.</p>
+<div class="stat"><div><b>6x6</b><br>Polybius Square</div><div><b>6 Letters</b><br>A D F G V X</div><div><b>36 Chars</b><br>A-Z + 0-9</div><div><b>2 Keys</b><br>Square + Keyword</div></div>
+<p><span class="pill">Why only ADFGVX?</span> In Morse Code, A D F G V X sound very different. So radio noise me bhi message confuse nahi hota.</p>
+<h3>Example</h3><p><b>Plaintext:</b> HELLO &nbsp; <b>Keyword:</b> CIPHER</p>
+<button class="btn" onclick="show('lab',document.querySelectorAll('nav button')[2])">Try Encrypt Now →</button>
+</div>
+<div id="how" class="card hidden">
+<h2>How ADFGVX Works? - 3 Steps</h2>
+<h3>Step 1: 6x6 Polybius Square</h3>
+<p>36 characters (A-Z + 0-9) randomly in 6x6 grid. Rows & Columns = A D F G V X.</p>
+<table><tr><th></th><th>A</th><th>D</th><th>F</th><th>G</th><th>V</th><th>X</th></tr>
+<tr><th>A</th><td>N</td><td>A</td><td>1</td><td>C</td><td>3</td><td>H</td></tr>
+<tr><th>D</th><td>8</td><td>T</td><td>B</td><td>2</td><td>O</td><td>M</td></tr>
+<tr><th>F</th><td>E</td><td>5</td><td>W</td><td>R</td><td>P</td><td>D</td></tr>
+<tr><th>G</th><td>4</td><td>F</td><td>6</td><td>G</td><td>7</td><td>I</td></tr>
+<tr><th>V</th><td>9</td><td>J</td><td>0</td><td>U</td><td>K</td><td>L</td></tr>
+<tr><th>X</th><td>S</td><td>Q</td><td>Z</td><td>X</td><td>V</td><td>Y</td></tr></table>
+<p>Example: <b>H</b> = <b>AX</b>, <b>E</b> = <b>FA</b></p>
+<h3>Step 2: Fractionation</h3><p>Har letter 2 letters ban jata hai. HELLO → AX FA FV FV VG. Ek letter split ho jata hai, frequency toot jati hai.</p>
+<h3>Step 3: Columnar Transposition</h3><p>Fractionated text keyword ke neeche likha jata hai, columns keyword ke alphabetical order me parhe jate hain. Keyword: CIPHER → Sorted: C E H I P R</p>
+</div>
+<div id="lab" class="card hidden">
+<h2>🔒 Encrypt / Decrypt Lab</h2>
+<div class="grid"><div>
+<label>Mode</label><select id="mode"><option value="enc">Encrypt</option><option value="dec">Decrypt</option></select>
+<label>Message</label><textarea id="inText" rows="3">HELLO WORLD</textarea>
+<label>Transposition Keyword</label><input id="key" value="CIPHER">
+<label>Square Keyword</label><input id="sqKey" value="GERMANY">
+<button class="btn" onclick="runCipher()">Run Cipher →</button>
+<button class="btn green" style="margin-top:8px" onclick="copyOut()">Copy Result</button>
+</div><div>
+<label>Result</label><div class="output" id="outText">Result will appear here...</div>
+<label>Step-by-Step</label><div class="output" id="steps" style="color:#e2e8f0;font-size:13px">Steps will appear here...</div>
+</div></div>
+<h3>Live 6x6 Square</h3><div id="squareDiv"></div>
+</div>
+<div id="attack" class="card hidden">
+<h2>🎯 Attack Lab</h2>
+<label>Ciphertext to Analyse</label><textarea id="atkText" rows="3">DDVAFVXGVDFAXVD</textarea>
+<button class="btn orange" onclick="attack()">Analyse Frequency</button>
+<div class="output" id="atkOut" style="margin-top:12px">Analysis will appear here...</div>
+<div class="card" style="background:#fff7ed"><h3>Why is it Hard to Break?</h3><p>1. <b>Fractionation</b> destroys single-letter frequency.<br>2. <b>Transposition</b> scrambles positions.<br>3. Without square + keyword, millions of combinations try karni hongi.</p><p><b>Historical Fact:</b> French cryptanalyst <b>Georges Painvin</b> broke ADFGVX in June 1918. Usne Paris pe German attack rokne me madad ki.</p></div>
+</div>
+<div id="limit" class="card hidden"><h2>⚠️ Limitations</h2><ul><li>Slow - manual process, soldiers mistakes karte the.</li><li>Short / common keyword guess ho jata hai.</li><li>Same square many messages ke liye = vulnerable.</li><li>Ek key leak ho to security khatam.</li><li>Aj kal secure nahi - computer seconds me brute-force kar lega.</li><li>No authentication - attacker message badal sakta hai.</li></ul></div>
+<div id="attacks" class="card hidden"><h2>🛡️ Types of Attacks</h2><table><tr><th>Attack</th><th>How it Works</th><th>Success</th></tr><tr><td>Frequency Analysis</td><td>Count A D F G V X</td><td>Low - Fractionation hides it</td></tr><tr><td>Known Plaintext</td><td>Attacker ko kuch words pata hon</td><td>Medium</td></tr><tr><td>Brute Force</td><td>All squares + keywords try karo</td><td>High with computer</td></tr><tr><td>Columnar Analysis</td><td>Keyword length dhoondo</td><td>Medium - Painvin Method</td></tr></table></div>
+<div id="counter" class="card hidden"><h2>🛡️ Countermeasures</h2><ul><li>Square daily change karo.</li><li>Long, random keyword use karo.</li><li>Same key many messages ke liye reuse mat karo.</li><li>Nulls / padding add karo taake length chup jaye.</li><li>Super-encipherment - 2 baar encrypt karo.</li><li>Real security ke liye aj kal AES use karo.</li></ul></div>
+<div id="app" class="card hidden"><h2>🌍 Applications</h2><div class="grid"><div class="card"><h3>🪖 Military (1918)</h3><p>German Army ne WWI me front-line radio messages ke liye use kiya.</p></div><div class="card"><h3>🎓 Education</h3><p>Substitution + Transposition ek saath seekhne ke liye best cipher.</p></div><div class="card"><h3>🧩 Puzzles / CTF</h3><p>CTF, puzzles, escape rooms me use hota hai.</p></div><div class="card"><h3>📻 Radio</h3><p>ADFGVX letters Morse Code me clear hain.</p></div></div></div>
+<div id="quiz" class="card hidden"><h2>📝 Quiz - Test Yourself</h2><div id="quizBox"></div><p id="quizScore" style="font-weight:700;color:#16a34a"></p><button class="btn dark" onclick="loadQuiz()">Restart Quiz</button></div>
+</div>
+<footer>Made by <b>Momna Sharif</b> | Roll No: 25021598-261 | ADFGVX Cipher Lab | DSA Project</footer>
+<script>
+const LETTERS=['A','D','F','G','V','X'];
+const ALPHABET='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function buildSquare(key){key=(key||'').toUpperCase().replace(/[^A-Z0-9]/g,'');let seen='',arr=[];for(let c of key+ALPHABET){if(!seen.includes(c)){seen+=c;arr.push(c);}}return arr;}
+function renderSquare(){let sq=buildSquare(document.getElementById('sqKey').value);let h='<table><tr><th></th>'+LETTERS.map(c=>'<th>'+c+'</th>').join('')+'</tr>';for(let r=0;r<6;r++){h+='<tr><th>'+LETTERS[r]+'</th>';for(let c=0;c<6;c++)h+='<td>'+sq[r*6+c]+'</td>';h+='</tr>';}h+='</table>';document.getElementById('squareDiv').innerHTML=h;}
+function fractionate(text,sq){let out='',map={};sq.forEach((ch,i)=>{map[ch]=LETTERS[Math.floor(i/6)]+LETTERS[i%6];});text=text.toUpperCase().replace(/[^A-Z0-9]/g,'');for(let ch of text)out+=map[ch]||'';return{frac:out,map};}
+function transpose(frac,key){key=key.toUpperCase().replace(/[^A-Z]/g,'')||'A';let cols=key.length,rows=Math.ceil(frac.length/cols);let grid=[];for(let r=0;r<rows;r++)grid.push(frac.slice(r*cols,(r+1)*cols).padEnd(cols,'X').split(''));let order=key.split('').map((c,i)=>({c,i})).sort((a,b)=>a.c.localeCompare(b.c)||a.i-b.i).map(o=>o.i);let ct='';for(let col of order)for(let r=0;r<rows;r++)ct+=grid[r][col];return{ct,grid,order};}
+function untranspose(ct,key){key=key.toUpperCase().replace(/[^A-Z]/g,'')||'A';let cols=key.length,rows=Math.ceil(ct.length/cols);let order=key.split('').map((c,i)=>({c,i})).sort((a,b)=>a.c.localeCompare(b.c)||a.i-b.i).map(o=>o.i);let grid=Array.from({length:rows},()=>Array(cols).fill(''));let k=0;for(let col of order)for(let r=0;r<rows;r++)grid[r][col]=ct[k++]||'X';let frac='';for(let r=0;r<rows;r++)frac+=grid[r].join('');return frac;}
+function runCipher(){renderSquare();let mode=document.getElementById('mode').value;let txt=document.getElementById('inText').value;let key=document.getElementById('key').value;let sq=buildSquare(document.getElementById('sqKey').value);if(mode==='enc'){let{frac}=fractionate(txt,sq);let{ct}=transpose(frac,key);document.getElementById('outText').innerText=ct.match(/.{1,5}/g).join(' ');document.getElementById('steps').innerText='Step 1 Clean: '+txt.toUpperCase().replace(/[^A-Z0-9]/g,'')+'\nStep 2 Fractionated: '+frac+'\nStep 3 Transposed with key '+key.toUpperCase()+': '+ct;}else{let clean=txt.toUpperCase().replace(/[^ADFGVX]/g,'');let frac=untranspose(clean,key);let rev={};sq.forEach((ch,i)=>{rev[LETTERS[Math.floor(i/6)]+LETTERS[i%6]]=ch;});let pt='';for(let i=0;i<frac.length;i+=2)pt+=rev[frac.substr(i,2)]||'';document.getElementById('outText').innerText=pt;document.getElementById('steps').innerText='Step 1 Clean Cipher: '+clean+'\nStep 2 Un-transposed: '+frac+'\nStep 3 De-fractionated: '+pt;}}
+function copyOut(){navigator.clipboard.writeText(document.getElementById('outText').innerText);alert('Copied!');}
+function attack(){let t=document.getElementById('atkText').value.toUpperCase().replace(/[^ADFGVX]/g,'');let cnt={};for(let c of t)cnt[c]=(cnt[c]||0)+1;let s='Total Letters: '+t.length+'\n';for(let c of LETTERS)s+=c+': '+(cnt[c]||0)+' ('+((cnt[c]||0)/t.length*100).toFixed(1)+'%)\n';s+='\nPairs split hone ki wajah se frequency flat ho jati hai. Yehi Fractionation effect hai.';document.getElementById('atkOut').innerText=s;}
+function show(id,btn){document.querySelectorAll('.container > div').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='lab')renderSquare();}
+const QUIZ=[{q:"ADFGVX me kitne letters use hote hain?",o:["4","5","6","26"],a:2},{q:"6x6 square kitne characters hold karta hai?",o:["26","36","30","64"],a:1},{q:"Fractionation ka matlab?",o:["Letter ko 2 letters me todna","Letter delete karna","Letter ko shift karna","Key badalna"],a:0},{q:"ADFGVX kis war me use hua?",o:["WWII","WWI","Cold War","Gulf War"],a:1},{q:"ADFGVX ko kisne toda tha?",o:["Alan Turing","Georges Painvin","Caesar","Enigma"],a:1}];
+let qi=0,score=0;function loadQuiz(){qi=0;score=0;document.getElementById('quizScore').innerText='';showQ();}
+function showQ(){if(qi>=QUIZ.length){document.getElementById('quizBox').innerHTML='<h3>Quiz Khatam! 🎉</h3><p>Score: '+score+' / '+QUIZ.length+'</p>';return;}let q=QUIZ[qi];document.getElementById('quizBox').innerHTML='<h3>Q'+(qi+1)+'. '+q.q+'</h3>'+q.o.map((opt,i)=>'<button class="quiz-opt" onclick="checkQuiz('+i+')">'+opt+'</button>').join('');}
+function checkQuiz(i){if(i===QUIZ[qi].a){score++;alert('Correct! ✅');}else{alert('Wrong! ❌ Correct: '+QUIZ[qi].o[QUIZ[qi].a]);}qi++;showQ();document.getElementById('quizScore').innerText='Score: '+score+' / '+QUIZ.length;}
+renderSquare();loadQuiz();
+</script>
+</body>
+</html>
