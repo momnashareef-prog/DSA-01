@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOR Cipher Lab - Momna Sharif</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#1e293b}
+header{background:linear-gradient(135deg,#2563eb,#1e40af);color:white;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:32px}
+header p{opacity:.9;margin:6px 0}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:20px;font-size:13px;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:white;padding:12px;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:10}
+nav button{border:1px solid #dbeafe;background:#eff6ff;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:600}
+nav button.active,nav button:hover{background:#2563eb;color:white}
+.container{max-width:1000px;margin:20px auto;padding:0 16px}
+.card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+h2{color:#1e40af;margin-top:0}h3{color:#2563eb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+label{font-weight:700;font-size:13px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0 12px;font-size:15px}
+.btn{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btn.green{background:#16a34a}.btn.orange{background:#ea580c}.btn.dark{background:#0f172a}
+.output{background:#0f172a;color:#7dd3fc;padding:16px;border-radius:12px;word-break:break-all;min-height:60px;white-space:pre-wrap}
+.pill{display:inline-block;background:#dbeafe;color:#1e40af;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #e2e8f0;padding:9px;text-align:center}th{background:#eff6ff}
+.quiz-opt{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;padding:11px;border-radius:10px;margin:7px 0;cursor:pointer}
+.quiz-opt:hover{background:#dbeafe}
+.hidden{display:none}
+.stat{display:flex;gap:12px;flex-wrap:wrap}.stat div{background:#eff6ff;padding:14px;border-radius:12px;flex:1;min-width:140px;text-align:center}.stat b{font-size:22px;color:#2563eb}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🔐 XOR Cipher Lab</h1>
+<p>Exclusive-OR • Stream Cipher • One-Time Pad Concept</p>
+<p><b>Momna Sharif</b> | Roll No: <b>25021598-261</b> | InfoSec Project</p>
+<span class="badge">Interactive • Learn • Encrypt • Attack • Quiz</span>
+</header>
+<nav>
+<button class="active" onclick="show('home',this)">🏠 Home</button>
+<button onclick="show('how',this)">⚙️ How It Works</button>
+<button onclick="show('lab',this)">🔒 Encrypt / Decrypt</button>
+<button onclick="show('attack',this)">🎯 Attack Lab</button>
+<button onclick="show('limit',this)">⚠️ Limitations</button>
+<button onclick="show('attacks',this)">🛡️ Attacks</button>
+<button onclick="show('counter',this)">🛡️ Countermeasures</button>
+<button onclick="show('app',this)">🌍 Applications</button>
+<button onclick="show('quiz',this)">📝 Quiz</button>
+</nav>
+<div class="container">
+<div id="home" class="card">
+<h2>Welcome to XOR Cipher Lab</h2>
+<p>XOR is the <b>simplest but most powerful</b> cipher in computer science. Har modern encryption (AES, ChaCha20, One-Time Pad) ke andar XOR hi use hota hai.</p>
+<div class="stat"><div><b>1 Rule</b><br>Same = 0, Different = 1</div><div><b>2 Keys</b><br>Same Key = Encrypt + Decrypt</div><div><b>100%</b><br>Secure if Key = OTP</div><div><b>Fast</b><br>CPU me 1 Cycle</div></div>
+<p><span class="pill">Golden Rule:</span> Plaintext XOR Key = Ciphertext &nbsp; Ciphertext XOR Key = Plaintext. Same key se wapis aa jata hai!</p>
+<h3>Example</h3>
+<p><b>Plaintext:</b> HELLO &nbsp; <b>Key:</b> KEY</p>
+<p><b>Ciphertext (Hex):</b> <span style="color:#2563eb;font-weight:700">03 20 15 07 0A</span></p>
+<button class="btn" onclick="show('lab',document.querySelectorAll('nav button')[2])">Try Encrypt Now →</button>
+</div>
+<div id="how" class="card hidden">
+<h2>How XOR Works? - 3 Steps</h2>
+<h3>Step 1: Binary me Convert karo</h3>
+<table><tr><th>Letter</th><th>ASCII</th><th>Binary</th></tr><tr><td>H</td><td>72</td><td>01001000</td></tr><tr><td>K (Key)</td><td>75</td><td>01001011</td></tr><tr><td><b>Result</b></td><td><b>3</b></td><td><b>00000011</b></td></tr></table>
+<p>XOR Truth Table:</p>
+<table><tr><th>A</th><th>B</th><th>A XOR B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>
+<h3>Step 2: Key Repeat karo</h3><p>Agar message lamba hai aur key choti hai, to key repeat hoti hai. HELLO (5 letters) + KEY (3 letters) → KEYKE</p>
+<h3>Step 3: Decrypt = Same Process</h3><p>Ciphertext ko dobara usi key se XOR karo, original message wapis aa jayega. Is liye XOR ko <b>Symmetric Cipher</b> kehte hain.</p>
+</div>
+<div id="lab" class="card hidden">
+<h2>🔒 Encrypt / Decrypt Lab</h2>
+<div class="grid"><div>
+<label>Message</label><textarea id="inText" rows="3">HELLO WORLD</textarea>
+<label>Key (e.g. KEY, SECRET, 123)</label><input id="key" value="KEY">
+<label>Output Format</label><select id="fmt"><option value="hex">Hex (e.g. 03 20...)</option><option value="text">Text</option><option value="binary">Binary</option></select>
+<button class="btn" onclick="runXOR()">Run XOR →</button>
+<button class="btn green" style="margin-top:8px" onclick="copyOut()">Copy Result</button>
+</div><div>
+<label>Result</label><div class="output" id="outText">Result will appear here...</div>
+<label>Step-by-Step (Binary)</label><div class="output" id="steps" style="color:#e2e8f0;font-size:12px">Steps will appear here...</div>
+</div></div>
+<p><b>Try:</b> HELLO ko KEY se encrypt karo, phir usi result ko dobara KEY se decrypt karo, HELLO wapis aa jayega.</p>
+</div>
+<div id="attack" class="card hidden">
+<h2>🎯 Attack Lab - Brute Force Single-Byte XOR</h2>
+<p>Single-byte key (0-255) ko computer 1 second me tod sakta hai. Neeche Hex paste karo, lab khud best key dhoondega.</p>
+<label>Ciphertext Hex (e.g. 03 20 15 07 0A)</label><textarea id="atkText" rows="2">03 20 15 07 0A</textarea>
+<button class="btn orange" onclick="brute()">Brute Force All 256 Keys →</button>
+<div class="output" id="atkOut" style="margin-top:12px">Attack result will appear here...</div>
+<div class="card" style="background:#fff7ed"><h3>Why is XOR Vulnerable?</h3><p>1. <b>Key Reuse:</b> Agar same key 2 messages pe lagi, to attacker C1 XOR C2 = P1 XOR P2 nikal sakta hai.<br>2. <b>Known-Plaintext:</b> Agar attacker ko 1 plaintext pata hai, to Key = Plaintext XOR Ciphertext se key mil jati hai.<br>3. <b>Short Key:</b> Choti key repeat hoti hai, frequency se pakri jati hai.</p></div>
+</div>
+<div id="limit" class="card hidden"><h2>⚠️ Limitations</h2><ul><li>Key ko safely share karna mushkil hai - key leak = sab khatam.</li><li>Short / repeating key use ki to frequency analysis se toot jata hai.</li><li>Key reuse sab se bari galti hai - Two-Time Pad attack.</li><li>Khud se authentication nahi deta - attacker message badal sakta hai, pata nahi chalega.</li><li>Key message jitni lambi honi chahiye (OTP me), jo practical nahi hai.</li><li>Key management mushkil hai - har message ke liye nayi key chahiye.</li></ul></div>
+<div id="attacks" class="card hidden"><h2>🛡️ Types of Attacks</h2><table><tr><th>Attack</th><th>How it Works</th><th>Success</th></tr><tr><td>Brute Force</td><td>Single-byte key: 0-255 try karo</td><td>100% - 1 sec me</td></tr><tr><td>Known-Plaintext</td><td>Key = P XOR C</td><td>100% - Agar 1 word pata ho</td></tr><tr><td>Key Reuse / Two-Time Pad</td><td>C1 XOR C2 = P1 XOR P2</td><td>High - Dono messages leak</td></tr><tr><td>Frequency Analysis</td><td>Repeating key ka pattern dhoondo</td><td>Medium - Lambi key pe</td></tr></table></div>
+<div id="counter" class="card hidden"><h2>🛡️ Countermeasures</h2><ul><li><b>One-Time Pad:</b> Key message jitni lambi, random, aur sirf ek baar use karo - 100% unbreakable.</li><li><b>Never Reuse Key:</b> Har message ke liye nayi key.</li><li><b>Long Random Key:</b> Password jesi choti key mat use karo, CSPRNG se key banao.</li><li><b>Use AES / ChaCha20:</b> Real life me sirf XOR mat use karo, AES ke andar XOR + S-Box use hota hai.</li><li><b>Add MAC:</b> Message Authentication Code lagao taake tampering pakri jaye.</li><li><b>Key Exchange:</b> Key ko Diffie-Hellman se share karo, openly mat bhejo.</li></ul></div>
+<div id="app" class="card hidden"><h2>🌍 Real-Life Applications</h2><div class="grid"><div class="card"><h3>🔐 AES / ChaCha20</h3><p>Har modern encryption ke andar XOR hi data ko mix karta hai.</p></div><div class="card"><h3>📶 WiFi / Bluetooth</h3><p>Stream ciphers me data ko XOR karke bheja jata hai.</p></div><div class="card"><h3>💾 RAID / Error Correction</h3><p>Hard disk me data recover karne ke liye XOR parity use hoti hai.</p></div><div class="card"><h3>🖼️ Image / File Encryption</h3><p>Simple file lockers XOR se hi kaam karte hain.</p></div></div></div>
+<div id="quiz" class="card hidden"><h2>📝 Quiz - Test Yourself</h2><div id="quizBox"></div><p id="quizScore" style="font-weight:700;color:#16a34a"></p><button class="btn dark" onclick="loadQuiz()">Restart Quiz</button></div>
+</div>
+<footer>Made by <b>Momna Sharif</b> | Roll No: 25021598-261 | XOR Cipher Lab | InfoSec Project</footer>
+<script>
+function toBytes(s){return Array.from(new TextEncoder().encode(s));}
+function xorBytes(msg,key){let m=toBytes(msg),k=toBytes(key||'K');let out=[];for(let i=0;i<m.length;i++)out.push(m[i]^k[i%k.length]);return out;}
+function runXOR(){
+let msg=document.getElementById('inText').value;let key=document.getElementById('key').value||'K';let fmt=document.getElementById('fmt').value;
+let out=xorBytes(msg,key);
+let res='';if(fmt==='hex')res=out.map(b=>b.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+else if(fmt==='binary')res=out.map(b=>b.toString(2).padStart(8,'0')).join(' ');
+else res=new TextDecoder().decode(new Uint8Array(out));
+document.getElementById('outText').innerText=res;
+let steps='Plain: '+msg+'\nKey: '+key+' (repeating)\n';let m=toBytes(msg),k=toBytes(key);
+for(let i=0;i<Math.min(m.length,6);i++){steps+=String.fromCharCode(m[i])+' ('+m[i].toString(2).padStart(8,'0')+') XOR '+String.fromCharCode(k[i%k.length])+' ('+k[i%k.length].toString(2).padStart(8,'0')+') = '+out[i]+' ('+out[i].toString(2).padStart(8,'0')+')\n';}
+document.getElementById('steps').innerText=steps;
+}
+function copyOut(){navigator.clipboard.writeText(document.getElementById('outText').innerText);alert('Copied!');}
+function scoreText(s){let common=' etaoinshrdluETAOINSHRDLU ';let sc=0;for(let c of s)if(common.includes(c))sc++;return sc;}
+function brute(){
+let hex=document.getElementById('atkText').value.trim().split(/[\s,]+/).map(h=>parseInt(h,16)).filter(n=>!isNaN(n));
+let best=[];for(let key=0;key<256;key++){let dec=hex.map(b=>b^key);let txt=new TextDecoder().decode(new Uint8Array(dec));best.push({key,txt,score:scoreText(txt)});}
+best.sort((a,b)=>b.score-a.score);
+let s='Top 5 Possible Keys:\n';best.slice(0,5).forEach(b=>{s+='Key '+b.key+' ('+String.fromCharCode(b.key)+') => '+b.txt+'\n';});
+s+='\nTotal tried: 256 keys. Single-byte XOR is weak!';
+document.getElementById('atkOut').innerText=s;
+}
+function show(id,btn){document.querySelectorAll('.container > div').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+const QUIZ=[{q:"1 XOR 1 = ?",o:["0","1","2","10"],a:0},{q:"XOR ka sab se bara faida?",o:["Slow hai","Same key se Encrypt + Decrypt","Key nahi chahiye","Sirf numbers pe kaam"],a:1},{q:"One-Time Pad me key kaisi hoti hai?",o:["Choti aur reuse","Message jitni lambi, random, ek baar","Sab ke liye same","Password jesi"],a:1},{q:"Key reuse se kya attack hota hai?",o:["Brute Force","Two-Time Pad","SQL Injection","Phishing"],a:1},{q:"Plaintext XOR Key = ?",o:["Plaintext","Key","Ciphertext","Hash"],a:2}];
+let qi=0,score=0;function loadQuiz(){qi=0;score=0;document.getElementById('quizScore').innerText='';showQ();}
+function showQ(){if(qi>=QUIZ.length){document.getElementById('quizBox').innerHTML='<h3>Quiz Khatam! 🎉</h3><p>Score: '+score+' / '+QUIZ.length+'</p>';return;}let q=QUIZ[qi];document.getElementById('quizBox').innerHTML='<h3>Q'+(qi+1)+'. '+q.q+'</h3>'+q.o.map((opt,i)=>'<button class="quiz-opt" onclick="checkQuiz('+i+')">'+opt+'</button>').join('');}
+function checkQuiz(i){if(i===QUIZ[qi].a){score++;alert('Correct! ✅');}else{alert('Wrong! ❌ Correct: '+QUIZ[qi].o[QUIZ[qi].a]);}qi++;showQ();document.getElementById('quizScore').innerText='Score: '+score+' / '+QUIZ.length;}
+loadQuiz();
+</script>
+</body>
+</html>
