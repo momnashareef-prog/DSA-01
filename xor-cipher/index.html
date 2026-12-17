@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XOR Cipher</title>
+<style>
+body{font-family:sans-serif;max-width:800px;margin:auto;padding:16px}
+textarea,input{width:100%;margin:6px 0;padding:8px;box-sizing:border-box}
+button{padding:8px 14px;margin:4px 4px 4px 0}
+section{border:1px solid #ccc;border-radius:8px;padding:12px;margin:14px 0}
+pre{white-space:pre-wrap;word-break:break-all}
+</style>
+</head>
+<body>
+<h1>XOR Cipher</h1>
+
+<section>
+<h2>Theory</h2>
+<p><b>Algorithm:</b> Har byte ko key ke byte se XOR karte hain (key repeat hoti hai). XOR dobara karne se original wapas milta hai: (P ⊕ K) ⊕ K = P.</p>
+<p><b>Limitations:</b> Chhoti/repeating key weak hoti hai, known-plaintext se key nikal jati hai.</p>
+<p><b>Attacks:</b> Brute force, frequency analysis, known-plaintext attack.</p>
+<p><b>Countermeasures:</b> Random key, key = message length, key kabhi reuse nahi (One-Time Pad).</p>
+<p><b>Applications:</b> Stream ciphers, AES ke andar (AddRoundKey), RAID parity, malware obfuscation, OTP.</p>
+</section>
+
+<section>
+<h2>Encrypt / Decrypt</h2>
+<textarea id="text" placeholder="Plaintext ya ciphertext (hex)"></textarea>
+<input id="key" placeholder="Key">
+<button onclick="doEnc()">Encrypt</button>
+<button onclick="doDec()">Decrypt</button>
+<pre id="out"></pre>
+<pre id="steps"></pre>
+</section>
+
+<section>
+<h2>Attack 1: Brute Force (single-byte key)</h2>
+<input id="bfHex" placeholder="Ciphertext hex">
+<button onclick="brute()">Attack</button>
+<pre id="bfOut"></pre>
+</section>
+
+<section>
+<h2>Attack 2: Known-Plaintext</h2>
+<input id="kpHex" placeholder="Ciphertext hex">
+<input id="kpPlain" placeholder="Known plaintext (start ka part)">
+<button onclick="known()">Recover Key</button>
+<pre id="kpOut"></pre>
+</section>
+
+<script>
+const enc = new TextEncoder(), dec = new TextDecoder();
+const toHex = b => [...b].map(x => x.toString(16).padStart(2,"0")).join("");
+const fromHex = h => Uint8Array.from(h.trim().match(/.{2}/g).map(x => parseInt(x,16)));
+const xor = (bytes, k) => bytes.map((b,i) => b ^ k[i % k.length]);
+const $ = id => document.getElementById(id);
+
+function doEnc(){
+  const p = enc.encode($("text").value), k = enc.encode($("key").value);
+  if(!k.length) return alert("Key daal");
+  const c = xor(p,k);
+  $("out").textContent = "Ciphertext (hex): " + toHex(c);
+  $("steps").textContent = [...p].map((b,i) =>
+    String.fromCharCode(b)+": "+b.toString(2).padStart(8,"0")+" ^ "+
+    k[i%k.length].toString(2).padStart(8,"0")+" = "+c[i].toString(2).padStart(8,"0")
+  ).join("\n");
+}
+function doDec(){
+  try{
+    const k = enc.encode($("key").value);
+    $("out").textContent = "Plaintext: " + dec.decode(xor(fromHex($("text").value),k));
+    $("steps").textContent = "";
+  }catch(e){ alert("Valid hex daal"); }
+}
+function brute(){
+  const c = fromHex($("bfHex").value);
+  let res = "";
+  for(let k=0;k<256;k++){
+    const p = xor(c,[k]);
+    if([...p].every(b => b>=32 && b<127))
+      res += "Key "+k+" ('"+String.fromCharCode(k)+"'): "+String.fromCharCode(...p)+"\n";
+  }
+  $("bfOut").textContent = res || "Koi readable result nahi mila";
+}
+function known(){
+  const c = fromHex($("kpHex").value), p = enc.encode($("kpPlain").value);
+  const key = p.map((b,i) => b ^ c[i]);
+  $("kpOut").textContent = "Key (partial): " + dec.decode(key);
+}
+</script>
+</body>
+</html>
