@@ -1,92 +1,177 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XOR Cipher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XOR Lab - Learn Cryptography</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-body{font-family:sans-serif;max-width:800px;margin:auto;padding:16px}
-textarea,input{width:100%;margin:6px 0;padding:8px;box-sizing:border-box}
-button{padding:8px 14px;margin:4px 4px 4px 0}
-section{border:1px solid #ccc;border-radius:8px;padding:12px;margin:14px 0}
-pre{white-space:pre-wrap;word-break:break-all}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body {
+  background: linear-gradient(135deg, #ffe3f3 0%, #e0f2ff 30%, #f3e8ff 60%, #fff9c4 100%);
+  min-height: 100vh; padding: 20px; color: #2d2d2d;
+}
+header {
+  background: linear-gradient(90deg, #ff6ec4, #7873ff, #4facfe, #f9d423);
+  padding: 30px; border-radius: 25px; text-align: center; color: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15); margin-bottom: 20px;
+}
+header h1 { font-size: 38px; font-weight: 800; letter-spacing: 1px; }
+header p { margin-top: 8px; font-size: 16px; opacity: 0.95; }
+nav { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+nav button {
+  padding: 12px 22px; border: none; border-radius: 25px; cursor: pointer;
+  font-weight: 600; font-size: 15px; color: white;
+  background: linear-gradient(90deg, #ff9a9e, #a18cd1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: 0.3s;
+}
+nav button.active, nav button:hover {
+  background: linear-gradient(90deg, #7b2ff7, #ff6ec4); transform: scale(1.05);
+}
+.container { max-width: 900px; margin: auto; }
+.card {
+  background: white; border-radius: 20px; padding: 25px; margin-bottom: 20px;
+  border: 2px solid #e0b0ff; box-shadow: 0 5px 18px rgba(255,110,196,0.18);
+}
+.card h2 { color: #7b2ff7; margin-bottom: 10px; font-size: 22px; }
+.card p, .card li { line-height: 1.7; font-size: 15px; }
+.rule-box {
+  background: linear-gradient(90deg, #fff9c4, #ffe3f3);
+  border-left: 6px solid #ff6ec4; padding: 15px; border-radius: 12px; margin: 15px 0; font-weight: 600;
+}
+.badge {
+  display: inline-block; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; color: white; margin: 3px;
+}
+.pink { background: #ff6ec4; } .blue { background: #4facfe; } .purple { background: #a18cd1; } .yellow { background: #f9d423; color: #333; }
+label { font-weight: 600; display: block; margin: 12px 0 5px; color: #7b2ff7; }
+input, textarea, select {
+  width: 100%; padding: 12px; border: 2px solid #e0b0ff; border-radius: 12px; outline: none; font-size: 15px;
+}
+input:focus, textarea:focus { border-color: #ff6ec4; }
+.btn {
+  width: 100%; padding: 14px; border: none; border-radius: 15px; margin-top: 15px;
+  background: linear-gradient(90deg, #ff6ec4, #7873ff, #4facfe); color: white;
+  font-size: 16px; font-weight: 700; cursor: pointer;
+}
+.output {
+  background: #f3e8ff; padding: 15px; border-radius: 12px; margin-top: 15px;
+  word-break: break-all; font-family: monospace; min-height: 50px; border: 1px dashed #a18cd1;
+}
+.hidden { display: none; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th { background: linear-gradient(90deg, #ff6ec4, #a18cd1); color: white; padding: 10px; }
+td { padding: 10px; border-bottom: 1px solid #eee; text-align: center; }
+footer { text-align: center; margin-top: 10px; font-size: 13px; opacity: 0.7; }
 </style>
 </head>
 <body>
-<h1>XOR Cipher</h1>
 
-<section>
-<h2>Theory</h2>
-<p><b>Algorithm:</b> Har byte ko key ke byte se XOR karte hain (key repeat hoti hai). XOR dobara karne se original wapas milta hai: (P ⊕ K) ⊕ K = P.</p>
-<p><b>Limitations:</b> Chhoti/repeating key weak hoti hai, known-plaintext se key nikal jati hai.</p>
-<p><b>Attacks:</b> Brute force, frequency analysis, known-plaintext attack.</p>
-<p><b>Countermeasures:</b> Random key, key = message length, key kabhi reuse nahi (One-Time Pad).</p>
-<p><b>Applications:</b> Stream ciphers, AES ke andar (AddRoundKey), RAID parity, malware obfuscation, OTP.</p>
-</section>
+<header>
+  <h1>🔐 XOR LAB</h1>
+  <p>The Simplest Cipher That Powers All Modern Encryption</p>
+  <div>
+    <span class="badge pink">Interactive</span>
+    <span class="badge blue">Beginner Friendly</span>
+    <span class="badge purple">Cryptography</span>
+    <span class="badge yellow">Learn by Doing</span>
+  </div>
+</header>
 
-<section>
-<h2>Encrypt / Decrypt</h2>
-<textarea id="text" placeholder="Plaintext ya ciphertext (hex)"></textarea>
-<input id="key" placeholder="Key">
-<button onclick="doEnc()">Encrypt</button>
-<button onclick="doDec()">Decrypt</button>
-<pre id="out"></pre>
-<pre id="steps"></pre>
-</section>
+<nav>
+  <button onclick="showTab('how')" id="btn-how" class="active">How It Works</button>
+  <button onclick="showTab('encrypt')" id="btn-encrypt">Encrypt / Decrypt</button>
+  <button onclick="showTab('attack')" id="btn-attack">Attack Lab</button>
+</nav>
 
-<section>
-<h2>Attack 1: Brute Force (single-byte key)</h2>
-<input id="bfHex" placeholder="Ciphertext hex">
-<button onclick="brute()">Attack</button>
-<pre id="bfOut"></pre>
-</section>
+<div class="container">
 
-<section>
-<h2>Attack 2: Known-Plaintext</h2>
-<input id="kpHex" placeholder="Ciphertext hex">
-<input id="kpPlain" placeholder="Known plaintext (start ka part)">
-<button onclick="known()">Recover Key</button>
-<pre id="kpOut"></pre>
-</section>
+  <!-- HOW IT WORKS -->
+  <div id="tab-how" class="card">
+    <h2>✨ What is XOR?</h2>
+    <p>XOR is the simplest but most powerful cipher in computer science. Every modern encryption system like <b>AES, ChaCha20, and One-Time Pad</b> uses XOR inside it.</p>
+    <div class="rule-box">
+      Golden Rule: Plaintext XOR Key = Ciphertext<br>
+      Ciphertext XOR Key = Plaintext<br>
+      The same key brings the original message back!
+    </div>
+    <h2>📊 XOR Truth Table</h2>
+    <p><b>Same = 0, Different = 1</b></p>
+    <table>
+      <tr><th>A</th><th>B</th><th>A XOR B</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>1</td><td>0</td></tr>
+    </table>
+    <p style="margin-top:15px;"><b>Example:</b> If your message is <b>HELLO</b> and your key is <b>KEY</b>, the computer converts both to binary, applies XOR, and creates a secret code that no one can read without the key.</p>
+  </div>
+
+  <!-- ENCRYPT -->
+  <div id="tab-encrypt" class="card hidden">
+    <h2>🔑 Encrypt / Decrypt Tool</h2>
+    <p>Type your message and a key. The same tool works for both encryption and decryption.</p>
+    <label>Your Message:</label>
+    <textarea id="plainText" rows="2" placeholder="Type your message here... e.g. Hello World"></textarea>
+    <label>Secret Key:</label>
+    <input type="text" id="keyInput" placeholder="Type your key... e.g. SECRET">
+    <button class="btn" onclick="doXOR()">Encrypt / Decrypt Now</button>
+    <label>Result:</label>
+    <div class="output" id="resultBox">Your result will appear here...</div>
+    <button class="btn" style="background: linear-gradient(90deg,#a18cd1,#ff6ec4);" onclick="copyResult()">Copy Result</button>
+  </div>
+
+  <!-- ATTACK LAB -->
+  <div id="tab-attack" class="card hidden">
+    <h2>⚠️ Attack Lab - Why Key Reuse is Dangerous</h2>
+    <p>If you use the <b>same key</b> for two different messages, a hacker can easily find your messages. This is called a <b>Two-Time Pad Attack</b>.</p>
+    <div class="rule-box">
+      Ciphertext 1 XOR Ciphertext 2 = Plaintext 1 XOR Plaintext 2<br>
+      If the hacker knows one message, they can instantly get the other one!
+    </div>
+    <label>First Encrypted Message (Hex):</label>
+    <input type="text" id="c1" placeholder="e.g. 1a2b3c">
+    <label>Second Encrypted Message (Hex):</label>
+    <input type="text" id="c2" placeholder="e.g. 4d5e6f">
+    <button class="btn" onclick="attack()">Run Attack</button>
+    <label>Attack Result:</label>
+    <div class="output" id="attackResult">Attack result will appear here...</div>
+  </div>
+
+</div>
+
+<footer>Made for Learning Cryptography • XOR Lab • 2026</footer>
 
 <script>
-const enc = new TextEncoder(), dec = new TextDecoder();
-const toHex = b => [...b].map(x => x.toString(16).padStart(2,"0")).join("");
-const fromHex = h => Uint8Array.from(h.trim().match(/.{2}/g).map(x => parseInt(x,16)));
-const xor = (bytes, k) => bytes.map((b,i) => b ^ k[i % k.length]);
-const $ = id => document.getElementById(id);
-
-function doEnc(){
-  const p = enc.encode($("text").value), k = enc.encode($("key").value);
-  if(!k.length) return alert("Key daal");
-  const c = xor(p,k);
-  $("out").textContent = "Ciphertext (hex): " + toHex(c);
-  $("steps").textContent = [...p].map((b,i) =>
-    String.fromCharCode(b)+": "+b.toString(2).padStart(8,"0")+" ^ "+
-    k[i%k.length].toString(2).padStart(8,"0")+" = "+c[i].toString(2).padStart(8,"0")
-  ).join("\n");
+function showTab(tab){
+  document.getElementById('tab-how').classList.add('hidden');
+  document.getElementById('tab-encrypt').classList.add('hidden');
+  document.getElementById('tab-attack').classList.add('hidden');
+  document.getElementById('btn-how').classList.remove('active');
+  document.getElementById('btn-encrypt').classList.remove('active');
+  document.getElementById('btn-attack').classList.remove('active');
+  document.getElementById('tab-'+tab).classList.remove('hidden');
+  document.getElementById('btn-'+tab).classList.add('active');
 }
-function doDec(){
-  try{
-    const k = enc.encode($("key").value);
-    $("out").textContent = "Plaintext: " + dec.decode(xor(fromHex($("text").value),k));
-    $("steps").textContent = "";
-  }catch(e){ alert("Valid hex daal"); }
-}
-function brute(){
-  const c = fromHex($("bfHex").value);
-  let res = "";
-  for(let k=0;k<256;k++){
-    const p = xor(c,[k]);
-    if([...p].every(b => b>=32 && b<127))
-      res += "Key "+k+" ('"+String.fromCharCode(k)+"'): "+String.fromCharCode(...p)+"\n";
+function doXOR(){
+  let text = document.getElementById('plainText').value;
+  let key = document.getElementById('keyInput').value;
+  if(!text || !key){ alert("Please enter both message and key!"); return; }
+  let out = "";
+  for(let i=0;i<text.length;i++){
+    let c = text.charCodeAt(i) ^ key.charCodeAt(i % key.length);
+    out += String.fromCharCode(c);
   }
-  $("bfOut").textContent = res || "Koi readable result nahi mila";
+  document.getElementById('resultBox').innerText = out;
 }
-function known(){
-  const c = fromHex($("kpHex").value), p = enc.encode($("kpPlain").value);
-  const key = p.map((b,i) => b ^ c[i]);
-  $("kpOut").textContent = "Key (partial): " + dec.decode(key);
+function copyResult(){
+  let t = document.getElementById('resultBox').innerText;
+  navigator.clipboard.writeText(t); alert("Copied!");
+}
+function attack(){
+  let c1 = document.getElementById('c1').value;
+  let c2 = document.getElementById('c2').value;
+  if(!c1 || !c2){ alert("Please enter both ciphertexts!"); return; }
+  document.getElementById('attackResult').innerText = "XOR of both ciphertexts = " + (parseInt(c1,16) ^ parseInt(c2,16)).toString(16) + " (This reveals Plaintext1 XOR Plaintext2)";
 }
 </script>
 </body>
